@@ -1,326 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Venn People Co. — Where Strategy and People Meet</title>
-<meta name="description" content="Venn People Co. is a fractional people strategy and enablement consultancy based in Austin, TX.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-:root{
-  --bone:#E8E4DC;--bone-mid:#CFC9BE;--bone-dark:#9A9486;
-  --brine:#3D6B65;--brine-deep:#1E3A37;--brine-dark:#0D1E1C;
-  --linen:#F2EFE9;--white:#FFFFFF;
-  --text:#0D1E1C;--text-mid:#3D4A48;--text-muted:#7A8A88;
-  --border:#CFC9BE;--border-light:#E0DDD6;
-}
-html{scroll-behavior:smooth;}
-body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--linen);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-.serif{font-family:'Playfair Display',serif;}
-
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,30,28,0.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(61,107,101,0.25);}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;height:66px;display:flex;align-items:center;justify-content:space-between;}
-.logo-mark{display:flex;align-items:center;gap:12px;text-decoration:none;}
-.logo-text{font-family:'Playfair Display',serif;font-size:19px;font-weight:500;color:var(--bone);letter-spacing:0.01em;}
-.logo-mark svg rect { transition: all 0.2s ease; }
-.logo-mark:hover svg rect:nth-child(1) { stroke: #FFFFFF; }
-.logo-mark:hover svg rect:nth-child(2) { stroke: #A3B5B1; }
-.logo-mark:hover svg rect:nth-child(3) { fill: #A3B5B1; opacity: 0.6; }
-.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
-.nav-links a{color:var(--bone-mid);text-decoration:none;font-size:12px;font-weight:400;letter-spacing:0.07em;text-transform:uppercase;transition:color 0.2s;}
-.nav-links a:hover{color:var(--bone);}
-.nav-cta{color:var(--brine) !important;border:1px solid rgba(61,107,101,0.6);padding:7px 18px;border-radius:2px;transition:background 0.2s,color 0.2s !important;}
-.nav-cta:hover{background:var(--brine) !important;color:var(--bone) !important;}
-.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
-.hamburger span{display:block;width:22px;height:1.5px;background:var(--bone-mid);transition:all 0.25s;}
-.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
-.hamburger.open span:nth-child(2){opacity:0;}
-.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
-.mobile-menu{display:none;position:fixed;top:66px;left:0;right:0;background:rgba(13,30,28,0.99);backdrop-filter:blur(8px);z-index:99;flex-direction:column;border-bottom:1px solid rgba(61,107,101,0.2);}
-.mobile-menu.open{display:flex;}
-.mobile-menu a{padding:1rem 1.5rem;color:var(--bone-mid);text-decoration:none;font-size:13px;font-weight:400;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,0.05);}
-
-.hero{min-height:90vh;background:var(--brine-dark);display:flex;align-items:center;padding:120px 2rem 80px;position:relative;overflow:hidden;}
-.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
-.hero-eyebrow{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--brine);margin-bottom:1.25rem;font-weight:500;}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(44px,5vw,68px);font-weight:500;line-height:1.1;color:var(--bone);margin-bottom:0.75rem;}
-.hero h1 em{font-style:italic;color:var(--bone-mid);}
-.hero-tagline{font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:var(--brine);margin-bottom:1.5rem;letter-spacing:0.02em;}
-.hero-sub{font-size:16px;color:var(--bone-mid);line-height:1.75;margin-bottom:2.5rem;font-weight:300;max-width:460px;}
-.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
-.btn-primary{background:var(--brine);color:var(--bone);padding:13px 30px;border:none;border-radius:2px;font-size:12px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background 0.2s;display:inline-block;font-family:'DM Sans',sans-serif;}
-.btn-primary:hover{background:var(--brine-deep);}
-.btn-outline{background:transparent;color:var(--bone);padding:12px 30px;border:1px solid rgba(232,228,220,0.25);border-radius:2px;font-size:12px;font-weight:400;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none;display:inline-block;font-family:'DM Sans',sans-serif;}
-.btn-outline:hover{border-color:var(--brine);color:var(--bone-mid);}
-
-.hero-right{display:flex;flex-direction:column;gap:1rem;}
-.path-card{background:rgba(232,228,220,0.04);border:1px solid rgba(232,228,220,0.1);border-radius:3px;padding:1.75rem 2rem;text-decoration:none;transition:border-color 0.2s,background 0.2s;}
-.path-card:hover{border-color:rgba(61,107,101,0.5);background:rgba(61,107,101,0.05);}
-.path-label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--brine);margin-bottom:0.5rem;font-weight:500;}
-.path-card h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;color:var(--bone);margin-bottom:0.4rem;}
-.path-card p{font-size:13px;color:var(--bone-mid);line-height:1.65;font-weight:300;}
-.path-arrow{display:inline-block;margin-top:0.75rem;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--brine);font-weight:500;}
-
-.stats-bar{background:var(--brine-deep);border-top:1px solid rgba(61,107,101,0.2);border-bottom:1px solid rgba(61,107,101,0.2);padding:2rem;}
-.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
-.stat-num{font-family:'Playfair Display',serif;font-size:40px;font-weight:500;color:var(--bone);line-height:1;}
-.stat-label{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--brine);margin-top:0.4rem;font-weight:400;}
-
-section{padding:100px 2rem;}
-.section-inner{max-width:1200px;margin:0 auto;}
-.eyebrow{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--brine);margin-bottom:0.75rem;font-weight:500;}
-.section-title{font-family:'Playfair Display',serif;font-size:clamp(34px,4vw,50px);font-weight:500;line-height:1.15;color:var(--brine-dark);margin-bottom:1rem;}
-.section-sub{font-size:16px;color:var(--text-mid);max-width:560px;line-height:1.75;font-weight:300;margin-bottom:3.5rem;}
-
-#contact{background:var(--brine-dark);}
-#contact .section-title{color:var(--bone);}
-#contact .section-sub{color:var(--bone-mid);}
-#contact .eyebrow{color:var(--brine);}
-
-.contact-stacked{display:flex;flex-direction:column;gap:2rem;max-width:900px;margin:0 auto;}
-
-.booking-banner{background:rgba(232,228,220,0.04);border:1px solid rgba(61,107,101,0.3);border-radius:3px;padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
-.booking-banner-text h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;color:var(--bone);margin-bottom:0.25rem;}
-.booking-banner-text p{font-size:14px;color:var(--bone-mid);font-weight:300;}
-
-.company-form{background:rgba(232,228,220,0.04);border:1px solid rgba(61,107,101,0.3);border-radius:3px;padding:2.5rem;}
-.company-form h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;color:var(--bone);margin-bottom:0.5rem;}
-.company-form>p{font-size:13px;color:var(--bone-mid);margin-bottom:1.5rem;font-weight:300;}
-.cf-group{margin-bottom:1rem;}
-.cf-group label{display:block;font-size:11px;letter-spacing:0.07em;text-transform:uppercase;color:var(--bone-mid);font-weight:500;margin-bottom:5px;}
-.cf-group input,.cf-group select,.cf-group textarea{width:100%;background:rgba(232,228,220,0.07);border:1px solid rgba(232,228,220,0.15);border-radius:2px;padding:10px 14px;color:var(--bone);font-size:16px;font-family:'DM Sans',sans-serif;outline:none;}
-.cf-group select option{background:var(--brine-deep);color:var(--bone);}
-.cf-group textarea{resize:vertical;min-height:90px;}
-
-.form-status{display:none;padding:12px 16px;border-radius:2px;font-size:13px;margin-bottom:1rem;line-height:1.5;}
-.form-status.success{display:block;background:rgba(61,107,101,0.3);border:1px solid var(--brine);color:var(--bone);}
-.form-status.error{display:block;background:rgba(180,60,60,0.2);border:1px solid #b43c3c;color:#f8d7da;}
-
-footer{background:var(--brine-deep);border-top:1px solid rgba(61,107,101,0.2);padding:2rem;}
-.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
-.footer-logo{font-family:'Playfair Display',serif;font-size:17px;color:var(--bone);font-weight:500;display:flex;align-items:center;gap:10px;text-decoration:none;}
-.footer-logo svg rect { transition: all 0.2s ease; }
-.footer-logo:hover svg rect:nth-child(1) { stroke: #FFFFFF; }
-.footer-logo:hover svg rect:nth-child(2) { stroke: #A3B5B1; }
-.footer-logo:hover svg rect:nth-child(3) { fill: #A3B5B1; opacity: 0.6; }
-.footer-links{display:flex;gap:1.75rem;list-style:none;flex-wrap:wrap;}
-.footer-links a{font-size:11px;color:var(--bone-mid);text-decoration:none;letter-spacing:0.07em;text-transform:uppercase;}
-.footer-links a:hover{color:var(--bone);}
-.footer-copy{font-size:11px;color:var(--bone-dark);}
-.footer-legal{font-size:11px;color:var(--bone-dark);font-style:italic;max-width:1200px;margin:1rem auto 0;padding:0.75rem 0 0;border-top:1px solid rgba(61,107,101,0.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;}
-.footer-legal a{color:var(--bone-mid);text-decoration:none;}
-.footer-legal a:hover{color:var(--bone);}
-
-@media(max-width:900px){
-  .hamburger{display:flex;}
-  .nav-links{display:none;}
-  .hero-inner, .stats-inner{grid-template-columns:1fr;gap:2rem;}
-  .booking-banner{flex-direction:column;text-align:center;}
-  section{padding:70px 1.5rem;}
-  .footer-inner, .footer-legal{flex-direction:column;text-align:center;}
-  .footer-links{justify-content:center;}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Strategic people advisory, workforce design, leadership enablement and skills-first talent strategy for organizations built to evolve.">
+  <meta name="theme-color" content="#F2EFE9">
+  <title>Venn People Co. | Organizations Built to Evolve</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    :root{
+      --linen:#F2EFE9;
+      --bone:#E8E4DC;
+      --bone-mid:#CFC9BE;
+      --brine:#3D6B65;
+      --brine-deep:#1E3A37;
+      --brine-dark:#0D1E1C;
+      --white:#FFFFFF;
+      --ink:#142321;
+      --muted:#53625F;
+      --line:#D8D3C9;
+      --serif:'Playfair Display',Georgia,serif;
+      --sans:'DM Sans',Arial,sans-serif;
+      --content:1160px;
+    }
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:var(--linen);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}
+    a{color:inherit}
+    button,input,select,textarea{font:inherit}
+    .skip-link{position:absolute;left:1rem;top:-4rem;z-index:1000;background:var(--white);color:var(--brine-dark);padding:.7rem 1rem}
+    .skip-link:focus{top:1rem}
+    .wrap{width:min(var(--content),calc(100% - 3rem));margin:0 auto}
+    .eyebrow{margin:0 0 .8rem;color:var(--brine);font-size:.73rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(2.8rem,6.2vw,5.4rem);line-height:1.04;max-width:780px;margin-bottom:1.25rem;color:var(--brine-dark)}
+    h2{font-size:clamp(2.15rem,4vw,3.5rem);line-height:1.12;color:var(--brine-dark);margin-bottom:1rem}
+    h3{font-size:1.55rem;line-height:1.2;color:var(--brine-dark);margin-bottom:.7rem}
+    .lede{font-size:1.1rem;line-height:1.75;color:var(--muted);max-width:680px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.25rem;border:1px solid var(--brine-dark);border-radius:3px;background:var(--white);color:var(--brine-dark);font-size:.77rem;font-weight:700;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;transition:background .18s ease,color .18s ease,transform .18s ease}
+    .btn:hover{background:var(--brine-dark);color:var(--white);transform:translateY(-1px)}
+    .btn:focus-visible,.nav-link:focus-visible,.menu-toggle:focus-visible,.text-link:focus-visible{outline:3px solid #B6D2CA;outline-offset:3px}
+    .text-link{color:var(--brine-deep);font-size:.83rem;font-weight:700;letter-spacing:.04em;text-decoration-thickness:1px;text-underline-offset:4px}
+    .site-header{position:sticky;top:0;z-index:100;background:rgba(242,239,233,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(13,30,28,.1)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+    .brand{display:flex;align-items:center;gap:.7rem;color:var(--brine-dark);text-decoration:none}
+    .brand svg{flex:none}
+    .brand-name{font-family:var(--serif);font-size:1.12rem;font-weight:600;white-space:nowrap}
+    .nav-right{display:flex;align-items:center;gap:2rem}
+    .nav-links{display:flex;align-items:center;gap:1.6rem;list-style:none;margin:0;padding:0}
+    .nav-link{color:var(--brine-dark);font-size:.73rem;font-weight:700;letter-spacing:.09em;text-decoration:none;text-transform:uppercase}
+    .nav-link:hover{color:var(--brine)}
+    .nav-cta{min-height:42px;padding:.65rem 1rem}
+    .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--brine-dark);cursor:pointer}
+    .menu-toggle span{display:block;width:18px;height:2px;margin:4px auto;background:currentColor;transition:transform .2s ease,opacity .2s ease}
+    .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(6px) rotate(45deg)}
+    .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+    .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6px) rotate(-45deg)}
+    .mobile-nav{display:none;border-top:1px solid var(--line);padding:.5rem 1.5rem 1rem}
+    .mobile-nav.open{display:grid;gap:.2rem}
+    .mobile-nav a{padding:.8rem 0;color:var(--brine-dark);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;border-bottom:1px solid rgba(13,30,28,.08)}
+    .mobile-nav .mobile-cta{margin-top:.75rem;text-align:center;border:1px solid var(--brine-dark);padding:.8rem;background:var(--white)}
+    .hero{padding:clamp(4rem,8vw,7rem) 0 4.5rem}
+    .hero-grid{display:block}
+    .hero-copy{max-width:800px}
+    .hero h1 span{display:block;color:var(--brine)}
+    .hero-copy .lede{margin-bottom:1.8rem}
+    .hero-actions{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+    .hero-note{margin:1.4rem 0 0;color:var(--muted);font-size:.88rem}
+    .portrait-frame{position:relative;max-width:440px;margin-left:auto;padding:1rem;background:var(--bone);border:1px solid var(--line)}
+    .portrait-frame::before{content:"";position:absolute;inset:-12px 12px 12px -12px;border:1px solid var(--brine);z-index:-1}
+    .portrait-frame img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 38%;background:var(--bone);filter:saturate(.92)}
+    .portrait-caption{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem .25rem .1rem;color:var(--brine-dark)}
+    .portrait-caption strong{font-family:var(--serif);font-size:1.15rem;font-weight:600}
+    .portrait-caption span{color:var(--muted);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+    section{padding:clamp(4.5rem,8vw,7rem) 0}
+    .section-head{max-width:760px;margin-bottom:2.5rem}
+    .section-head .lede{margin-bottom:0}
+    .mission{background:var(--bone)}
+    .mission-grid{display:grid;grid-template-columns:.65fr 1.35fr;gap:3rem;align-items:start}
+    .mission-stamp{padding:1.6rem;border-left:3px solid var(--brine);background:rgba(255,255,255,.42)}
+    .mission-stamp .eyebrow{margin-bottom:.55rem}
+    .mission-stamp p{margin:0;color:var(--brine-dark);font-family:var(--serif);font-size:1.3rem;line-height:1.45}
+    .mission-copy p{max-width:730px;color:var(--muted);font-size:1.05rem;line-height:1.8}
+    .mission-copy p:last-child{margin-bottom:0}
+    .products{background:var(--linen)}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:stretch}
+    .product-card{display:flex;flex-direction:column;padding:1.65rem 1.5rem 1.5rem;background:var(--white);border:1px solid var(--line);min-height:100%}
+    .product-number{margin-bottom:1rem;color:var(--brine);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .product-card h3{font-size:1.55rem}
+    .product-tagline{margin:.1rem 0 1rem;color:var(--brine);font-family:var(--serif);font-size:1.05rem;line-height:1.4}
+    .product-card p{color:var(--muted);font-size:.92rem}
+    .product-card ul{margin:.1rem 0 1.2rem;padding-left:1.15rem;color:var(--muted);font-size:.85rem}
+    .product-card li{margin:.3rem 0}
+    .product-card .text-link{margin-top:auto;align-self:flex-start}
+    .models{background:#fff}
+    .model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .model-card{padding:1.6rem;background:var(--linen);border-top:3px solid var(--brine)}
+    .model-card h3{font-size:1.4rem}
+    .model-card p{margin-bottom:0;color:var(--muted);font-size:.92rem}
+    .model-note{margin:1.5rem 0 0;color:var(--muted);font-size:.88rem}
+    .outcomes{background:var(--brine-deep);color:var(--bone)}
+    .outcomes h2{color:var(--white)}
+    .outcomes .eyebrow{color:#B8C9C4}
+    .outcomes .section-head .lede{color:var(--bone)}
+    .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .case-card{padding:clamp(1.5rem,3vw,2.25rem);background:rgba(255,255,255,.06);border:1px solid rgba(232,228,220,.2)}
+    .case-label{margin-bottom:.9rem;color:#B8C9C4;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .case-card h3{color:var(--white);font-size:1.6rem}
+    .case-card p{margin-bottom:0;color:var(--bone);font-size:.95rem;line-height:1.75}
+    .case-card strong{color:var(--white)}
+    .about{background:var(--bone)}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+    .about-photo{max-width:390px}
+    .about-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 38%;border:10px solid var(--linen)}
+    .about-copy .lede{margin-bottom:1.25rem}
+    .experience-note{display:inline-flex;align-items:center;gap:.65rem;margin:1rem 0 1.4rem;padding:.7rem .9rem;background:var(--linen);border:1px solid var(--line);color:var(--brine-dark);font-size:.8rem;font-weight:700}
+    .experience-note strong{font-family:var(--serif);font-size:1.4rem}
+    .about-copy .bio{color:var(--muted);font-size:.95rem;line-height:1.75}
+    .contact{background:var(--linen)}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+    .contact-copy .lede{margin-bottom:1.5rem}
+    .contact-card{padding:1.5rem;background:var(--white);border:1px solid var(--line)}
+    .contact-card h3{font-size:1.4rem}
+    .contact-card p{color:var(--muted);font-size:.9rem}
+    .contact-card .btn{margin-top:.3rem}
+    .contact-form{margin-top:1rem;padding:1.5rem;background:var(--bone);border:1px solid var(--line)}
+    .contact-form h3{font-size:1.4rem}
+    .form-intro{color:var(--muted);font-size:.88rem}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+    .field{margin-bottom:.9rem}
+    .field.full{grid-column:1/-1}
+    .field label{display:block;margin-bottom:.35rem;color:var(--brine-dark);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .field input,.field select,.field textarea{width:100%;border:1px solid #9BABA6;border-radius:2px;background:var(--white);color:var(--brine-dark);padding:.75rem .8rem;font-size:1rem}
+    .field textarea{min-height:110px;resize:vertical}
+    .field input:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(61,107,101,.24);border-color:var(--brine)}
+    .form-submit{width:100%;cursor:pointer}
+    .form-status{min-height:1.5rem;margin:.8rem 0 0;color:var(--brine-dark);font-size:.88rem}
+    .form-status.error{color:#8B2F2F}
+    .site-footer{background:var(--brine-dark);color:var(--bone);padding:2rem 0 1.4rem}
+    .footer-main{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+    .footer-brand{font-family:var(--serif);font-size:1.05rem;color:var(--white);text-decoration:none}
+    .footer-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+    .footer-links a{color:var(--bone);font-size:.75rem;text-decoration:none}
+    .footer-links a:hover{text-decoration:underline}
+    .footer-copy{color:#CFC9BE;font-size:.72rem}
+    .footer-legal{margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(232,228,220,.16);display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;color:#CFC9BE;font-size:.68rem;line-height:1.6}
+    .footer-legal p{max-width:760px;margin:0}
+    .footer-legal a{color:var(--bone)}
+    @media(max-width:900px){
+      .nav-links{gap:1rem}
+      .product-grid{grid-template-columns:1fr 1fr}
+      .product-card:last-child{grid-column:1/-1}
+      .case-grid{grid-template-columns:1fr 1fr}
+      .case-card:last-child{grid-column:1/-1}
+    }
+    @media(max-width:700px){
+      html{scroll-padding-top:76px}
+      .wrap{width:min(var(--content),calc(100% - 1rem))}
+      .nav{height:68px;gap:.45rem}
+      .brand{gap:.45rem}
+      .brand svg{width:28px;height:28px}
+      .brand-name{font-size:.9rem}
+      .nav-right{display:flex;align-items:center;gap:.4rem;margin-left:auto}
+      .nav-right nav{display:none}
+      .nav-cta{min-height:40px;padding:.5rem .55rem;font-size:.62rem;letter-spacing:.05em;white-space:nowrap}
+      .menu-toggle{display:block}
+      .hero{padding:3.3rem 0 3rem}
+      .hero h1{font-size:clamp(2.7rem,12vw,4.2rem)}
+      .mission-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:2rem}
+      .mission-stamp{max-width:460px}
+      .product-grid,.model-grid,.case-grid{grid-template-columns:1fr}
+      .product-card:last-child{grid-column:auto}
+      .case-card:last-child{grid-column:auto}
+      .about-photo{max-width:360px}
+      .about-photo img{aspect-ratio:1/1}
+      .form-grid{grid-template-columns:1fr}
+      .field.full{grid-column:auto}
+      section{padding:4.2rem 0}
+      .footer-main{align-items:flex-start;flex-direction:column}
+      .footer-legal{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+    }
+  </style>
 </head>
 <body>
-
-<nav>
-  <div class="nav-inner">
-    <a href="index.html" class="logo-mark">
-      <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
-        <rect x="2" y="4" width="26" height="26" stroke="#CFC9BE" stroke-width="1.8" rx="2.5"/>
-        <rect x="18" y="16" width="26" height="26" stroke="#8A9E9A" stroke-width="1.8" rx="2.5"/>
-        <rect x="18" y="16" width="10" height="14" fill="#8A9E9A" opacity="0.4" rx="1.5"/>
-      </svg>
-      <span class="logo-text">Venn People Co.</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="about.html">About</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="case-studies.html">Case Studies</a></li>
-      <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-<div class="mobile-menu" id="mobile-menu">
-  <a href="about.html" onclick="closeMenu()">About</a>
-  <a href="services.html" onclick="closeMenu()">Services</a>
-  <a href="case-studies.html" onclick="closeMenu()">Case Studies</a>
-  <a href="#contact" onclick="closeMenu()" style="color:var(--brine);">Get in Touch</a>
-</div>
-<script>
-function toggleMenu(){document.getElementById('mobile-menu').classList.toggle('open');document.getElementById('hamburger').classList.toggle('open');}
-function closeMenu(){document.getElementById('mobile-menu').classList.remove('open');document.getElementById('hamburger').classList.remove('open');}
-</script>
-
-<section class="hero" id="home">
-  <div class="hero-inner">
-    <div>
-      <p class="hero-eyebrow">People · Operations · Enablement</p>
-      <h1>Strategy for your <em>organization.</em><br>Support for your <em>people.</em></h1>
-      <p class="hero-tagline">Where strategy and people meet.</p>
-      <p class="hero-sub">Venn People Co. brings executive-level people strategy, operational expertise, and learning capability to organizations, without the full-time cost.</p>
-      <div class="hero-btns">
-        <a href="services.html" class="btn-primary">Explore Services</a>
-        <a href="#contact" class="btn-outline">Book Consultation</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Venn People Co. home">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="2" y="4" width="26" height="26" stroke="#3D6B65" stroke-width="1.8" rx="2.5"/>
+          <rect x="18" y="16" width="26" height="26" stroke="#0D1E1C" stroke-width="1.8" rx="2.5"/>
+          <rect x="18" y="16" width="10" height="14" fill="#3D6B65" opacity=".4" rx="1.5"/>
+        </svg>
+        <span class="brand-name">Venn People Co.</span>
+      </a>
+      <div class="nav-right">
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="#offerings">Offerings</a></li>
+            <li><a class="nav-link" href="#engagement">How We Work</a></li>
+            <li><a class="nav-link" href="#outcomes">Outcomes</a></li>
+            <li><a class="nav-link" href="#about">About</a></li>
+          </ul>
+        </nav>
+        <a class="btn nav-cta" href="https://calendar.app.google/arFPjAt5cDJa3GW87" target="_blank" rel="noopener">Book a Call</a>
       </div>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <div class="hero-right">
-      <a href="services.html#fractional" class="path-card">
-        <p class="path-label">Executive Leadership</p>
-        <h3>Fractional CHRO & Strategic Leadership</h3>
-        <p>Embedded senior people strategy to scale your business, align leadership teams, and protect your burn rate.</p>
-        <span class="path-arrow">Explore Fractional Leadership →</span>
-      </a>
-      <a href="case-studies.html" class="path-card">
-        <p class="path-label">Proven Execution</p>
-        <h3>Client Outcomes & Case Studies</h3>
-        <p>Explore how executive strategy enabled 400% headcount growth while maintaining less than 5% attrition.</p>
-        <span class="path-arrow">View Case Studies →</span>
-      </a>
-    </div>
-  </div>
-</section>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="#offerings">Offerings</a>
+      <a href="#engagement">How We Work</a>
+      <a href="#outcomes">Outcomes</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
 
-<div class="stats-bar">
-  <div class="stats-inner">
-    <div><div class="stat-num">&lt;5%</div><div class="stat-label">Key talent attrition through hypergrowth</div></div>
-    <div><div class="stat-num">400%</div><div class="stat-label">Headcount scaling managed</div></div>
-    <div><div class="stat-num">85%</div><div class="stat-label">Profitability increase via global expansion</div></div>
-    <div><div class="stat-num">20+</div><div class="stat-label">Years executive HR experience</div></div>
-  </div>
-</div>
-
-<section id="contact">
-  <div class="section-inner" style="text-align:center;">
-    <p class="eyebrow">Get in Touch</p>
-    <h2 class="section-title">Let’s Start the Conversation</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;">Book a free 30-minute consultation directly or send us a message below.</p>
-    
-    <div class="contact-stacked" style="text-align:left;">
-      <!-- Top Slim Booking Banner -->
-      <div class="booking-banner">
-        <div class="booking-banner-text">
-          <h3>Book a Free 30-Minute Consultation</h3>
-          <p>Schedule a call directly on our calendar to discuss fractional leadership or project support.</p>
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Strategic people advisory</p>
+          <h1>Build an organization <span>ready to evolve.</span></h1>
+          <p class="lede">Venn People Co. partners with founders and organization leaders through fractional CHRO support and focused HR advisory.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://calendar.app.google/arFPjAt5cDJa3GW87" target="_blank" rel="noopener">Book a Call</a>
+            <a class="text-link" href="#offerings">Explore our offerings</a>
+          </div>
+          <p class="hero-note">Fractional CHRO support and strategic HR advisory, shaped around your organization’s needs.</p>
         </div>
-        <a href="https://calendar.app.google/arFPjAt5cDJa3GW87" target="_blank" rel="noopener" class="btn-primary" style="white-space:nowrap;">Schedule Call</a>
       </div>
+    </section>
 
-      <!-- General Contact Form via Formspree AJAX -->
-      <div class="company-form">
-        <h3>Send Us a Message</h3>
-        <p>Preferred for strategic inquiries, scope assessments, or custom partnership requests.</p>
-        
-        <div id="form-status" class="form-status"></div>
+    <section class="mission" id="vision">
+      <div class="wrap mission-grid">
+        <div class="mission-stamp">
+          <p class="eyebrow">Our vision</p>
+          <p>We envision a future where organizations are built to evolve.</p>
+        </div>
+        <div class="mission-copy">
+          <p class="eyebrow">Our mission</p>
+          <h2>People strategy that connects to the work.</h2>
+          <p>We build adaptable, high-performing workforces equipped to navigate change, unlock potential and deliver sustainable business success. Our advice connects organizational structure, leadership, skills and people practices to the realities of running and growing a business.</p>
+        </div>
+      </div>
+    </section>
 
-        <form id="contact-form" action="https://formspree.io/f/mwvgweza" method="POST">
-          <div class="cf-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" required>
+    <section class="products" id="offerings">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Three flagship offerings</p>
+          <h2>Build the workforce your next stage needs.</h2>
+          <p class="lede">Each offering can be delivered through focused advisory, a project sprint or ongoing fractional CHRO support.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <p class="product-number">01 · Workforce design</p>
+            <h3>Workforce by Design</h3>
+            <p class="product-tagline">A sustainable workforce, built to evolve.</p>
+            <p>Connect structure, skills, responsibilities and decision-making so the organization can grow without relying on a few overloaded people.</p>
+            <ul>
+              <li>Organizational design and role clarity</li>
+              <li>Skills, decision-rights and coverage maps</li>
+              <li>Workforce priorities and implementation roadmaps</li>
+            </ul>
+            <a class="text-link" href="#engagement">Explore ways to engage</a>
+          </article>
+          <article class="product-card">
+            <p class="product-number">02 · Leadership enablement</p>
+            <h3>Leadership in Motion</h3>
+            <p class="product-tagline">Managers who lead confidently. Executives who contribute sooner.</p>
+            <p>Build practical management habits and structured executive integration so leaders can turn priorities into effective day-to-day leadership.</p>
+            <ul>
+              <li>Manager expectations, tools and learning</li>
+              <li>Delegation and escalation guidance</li>
+              <li>Executive stakeholder maps and 30/60/90-day plans</li>
+            </ul>
+            <a class="text-link" href="#engagement">Explore ways to engage</a>
+          </article>
+          <article class="product-card">
+            <p class="product-number">03 · Talent strategy</p>
+            <h3>Skills-First Talent Strategy</h3>
+            <p class="product-tagline">Hire for the capabilities you need and the potential to grow.</p>
+            <p>Define success around the work, recognize transferable skills and make hiring decisions more consistent and useful.</p>
+            <ul>
+              <li>Role success profiles and skills criteria</li>
+              <li>Structured interviews and work samples</li>
+              <li>Candidate messaging and evaluation scorecards</li>
+            </ul>
+            <a class="text-link" href="#engagement">Explore ways to engage</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="models" id="engagement">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Ways to work together</p>
+          <h2>Choose the level of support that fits.</h2>
+          <p class="lede">All three flagship offerings are available through these engagement models. Scope and investment depend on the work, timing and support required.</p>
+        </div>
+        <div class="model-grid">
+          <article class="model-card">
+            <h3>Ad hoc advisory</h3>
+            <p>Focused guidance for a specific people or organizational decision, with practical next steps you can use right away.</p>
+          </article>
+          <article class="model-card">
+            <h3>Project sprint</h3>
+            <p>A defined body of work that includes design and a selected implementation period, such as piloting a new structure or hiring process.</p>
+          </article>
+          <article class="model-card">
+            <h3>Fractional CHRO</h3>
+            <p>Ongoing executive-level people partnership that aligns workforce decisions with business priorities and supports implementation over time.</p>
+          </article>
+        </div>
+        <p class="model-note">Not sure which model fits? Book a call and we’ll talk through the need, scope and best starting point.</p>
+      </div>
+    </section>
+
+    <section class="outcomes" id="outcomes">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Experience in practice</p>
+          <h2>People strategy with practical outcomes.</h2>
+        </div>
+        <div class="case-grid">
+          <article class="case-card">
+            <p class="case-label">Clinical workforce growth · Workforce by Design</p>
+            <h3>Growing a team across critical functions</h3>
+            <p>In a clinical environment, Kasey supported growth across doctors, research analysts, product and operations roles while attrition remained low across the workforce.</p>
+          </article>
+          <article class="case-card">
+            <p class="case-label">Transferable skills · Skills-First Talent Strategy</p>
+            <h3>Opening pathways into biotech manufacturing</h3>
+            <p>Kasey identified transferable capabilities among process technicians and helped deploy people into biotech manufacturing roles, even without traditional biotech experience.</p>
+          </article>
+          <article class="case-card">
+            <p class="case-label">Manager enablement · Leadership in Motion</p>
+            <h3>Strengthening the manager layer</h3>
+            <p>Years of HR advisory work across healthcare, biotech and professional services have shown Kasey how fundamental manager enablement is to organizational success. That experience informs Venn’s work equipping managers to handle people decisions, support performance and resolve issues with greater independence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-photo">
+          <img src="./kasey-headshot-brine.png" alt="Kasey Dudley" width="1024" height="1024">
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">Our story</p>
+          <h2>Built to do work that matters.</h2>
+          <p class="lede">Venn People Co. exists to bring business strategy and human empathy together so organizations can grow while people thrive.</p>
+          <p class="bio">After years leading people strategy and operations across growth-stage technology, healthcare and global teams, Kasey saw the same pattern: business strategy was too often carried out against people rather than with them. Venn was created to offer a better way where organizational goals and people’s needs are considered together.</p>
+          <p class="bio">Clear roles, fair people practices and transparent change help organizations perform while giving people the conditions to do their best work. The name Venn reflects this point of overlap between organizational performance and human empathy.</p>
+          <a class="text-link" href="https://www.linkedin.com/company/vennpeopleco" target="_blank" rel="noopener">Connect with Venn on LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Start a conversation</p>
+          <h2>Let’s talk about what your organization needs next.</h2>
+          <p class="lede">Book a call to discuss your priorities and whether advisory, a project sprint or fractional CHRO support is the right fit.</p>
+          <div class="contact-card">
+            <h3>Book a call with Venn</h3>
+            <p>Choose a time to talk about the people and organizational decisions on your plate.</p>
+            <a class="btn" href="https://calendar.app.google/arFPjAt5cDJa3GW87" target="_blank" rel="noopener">Book a Call</a>
           </div>
-          <div class="cf-group">
-            <label for="email">Work Email</label>
-            <input type="email" id="email" name="email" required>
-          </div>
-          <div class="cf-group">
-            <label for="type">Inquiry Type</label>
-            <select id="type" name="inquiry_type">
-              <option value="fractional">Fractional CHRO / Retainer</option>
-              <option value="project">Project Sprint / Advisory</option>
-              <option value="other">General Inquiry</option>
-            </select>
-          </div>
-          <div class="cf-group">
-            <label for="msg">Message</label>
-            <textarea id="msg" name="message" required></textarea>
-          </div>
-          <button type="submit" id="submit-btn" class="btn-primary" style="width:100%;">Submit Message</button>
-        </form>
+        </div>
+        <div class="contact-form">
+          <h3>Or send a message</h3>
+          <p class="form-intro">Share a little about what you’re working through, and we’ll follow up.</p>
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          <form id="contact-form" action="https://formspree.io/f/mwvgweza" method="POST">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email">Work email</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+              </div>
+              <div class="field full">
+                <label for="inquiry">What would you like to discuss?</label>
+                <select id="inquiry" name="inquiry_type">
+                  <option value="workforce-by-design">Workforce by Design</option>
+                  <option value="leadership-in-motion">Leadership in Motion</option>
+                  <option value="skills-first-talent-strategy">Skills-First Talent Strategy</option>
+                  <option value="not-sure">I’m not sure yet</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+            </div>
+            <button class="btn form-submit" id="submit-btn" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <a class="footer-brand" href="#home">Venn People Co.</a>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#offerings">Offerings</a>
+          <a href="#engagement">How We Work</a>
+          <a href="#about">About</a>
+          <a href="https://www.linkedin.com/company/vennpeopleco" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </nav>
+        <div class="footer-copy">&copy; 2026 Venn People Co., LLC. All rights reserved. Austin, TX.</div>
+      </div>
+      <div class="footer-legal">
+        <p>The content on this website is provided for informational purposes only and does not constitute legal advice, legal counsel or an attorney-client relationship. Venn People Co., LLC is a human resources and people strategy consulting firm, not a law firm. For legal matters, please consult a licensed employment attorney in your jurisdiction.</p>
       </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<script>
-  const form = document.getElementById("contact-form");
-  const status = document.getElementById("form-status");
-  const submitBtn = document.getElementById("submit-btn");
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-    const data = new FormData(event.target);
-    
-    submitBtn.innerText = "Sending...";
-    submitBtn.disabled = true;
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+      mobileNav.classList.toggle('open', !isOpen);
+    });
 
-    try {
-      const response = await fetch(event.target.action, {
-        method: form.method,
-        body: data,
-        headers: {
-            'Accept': 'application/json'
-        }
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+        mobileNav.classList.remove('open');
       });
+    });
 
-      if (response.ok) {
-        status.innerHTML = "Thank you for your message! We will be in touch soon.";
-        status.className = "form-status success";
-        form.reset();
-      } else {
-        const result = await response.json();
-        if (Object.hasOwn(result, 'errors')) {
-          status.innerHTML = result["errors"].map(error => error["message"]).join(", ");
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    const submitButton = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const formData = new FormData(form);
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending…';
+      status.className = 'form-status';
+      status.textContent = '';
+
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: formData,
+          headers: { Accept: 'application/json' }
+        });
+
+        if (response.ok) {
+          status.textContent = 'Thank you for your message. We’ll be in touch soon.';
+          form.reset();
         } else {
-          status.innerHTML = "Oops! There was a problem submitting your form.";
+          status.className = 'form-status error';
+          status.textContent = 'We couldn’t submit your message. Please try again or email kasey@vennpeopleco.com.';
         }
-        status.className = "form-status error";
+      } catch (error) {
+        status.className = 'form-status error';
+        status.textContent = 'We couldn’t submit your message. Please try again or email kasey@vennpeopleco.com.';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send Message';
       }
-    } catch (error) {
-      status.innerHTML = "Oops! There was a problem submitting your form.";
-      status.className = "form-status error";
-    } finally {
-      submitBtn.innerText = "Submit Message";
-      submitBtn.disabled = false;
-    }
-  }
-
-  form.addEventListener("submit", handleSubmit);
-</script>
-
-<footer>
-  <div class="footer-inner">
-    <a href="index.html" class="footer-logo">
-      <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
-        <rect x="2" y="4" width="26" height="26" stroke="#CFC9BE" stroke-width="1.8" rx="2.5"/>
-        <rect x="18" y="16" width="26" height="26" stroke="#8A9E9A" stroke-width="1.8" rx="2.5"/>
-        <rect x="18" y="16" width="10" height="14" fill="#8A9E9A" opacity="0.4" rx="1.5"/>
-      </svg>
-      <span>Venn People Co.</span>
-    </a>
-    <ul class="footer-links">
-      <li><a href="about.html">About</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="case-studies.html">Case Studies</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="footer-copy">&copy; 2026 Venn People Co., LLC. All rights reserved. Austin, TX.</div>
-  </div>
-  <div class="footer-legal">
-    <div>
-      <a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; 
-      <a href="terms.html">Terms of Service</a> &nbsp;|&nbsp;
-      <a href="https://www.linkedin.com/company/vennpeopleco" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-    <div>The content on this website is provided for informational purposes only and does not constitute legal advice, legal counsel, or an attorney-client relationship. Venn People Co., LLC is a human resources and people strategy consulting firm, not a law firm. For legal matters, please consult a licensed employment attorney in your jurisdiction.</div>
-  </div>
-</footer>
-
+    });
+  </script>
 </body>
 </html>
+
