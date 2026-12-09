@@ -63,7 +63,9 @@
     .consent input{width:19px;height:19px;flex:none;margin:.2rem 0 0;accent-color:var(--deep)}
     .consent small{display:block;font-size:.875rem;color:var(--muted);margin-top:.3rem}
     .submit{width:100%;min-height:52px;background:var(--deep);color:white;border:1px solid var(--deep);border-radius:3px;padding:.8rem 1rem;font-weight:700;cursor:pointer}
-    .submit:hover{background:var(--dark)}.submit:disabled{opacity:.7;cursor:wait}
+    .submit:hover{background:var(--dark)}
+    .download-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;margin:.5rem 0}
+    .download-note{font-size:.875rem}.submit:disabled{opacity:.7;cursor:wait}
     .privacy{font-size:.875rem;color:var(--muted);margin:1rem 0 0}
     .status{margin:1rem 0 0;font-size:.9375rem}.status:empty{display:none}.status.error{color:#8B2F2F}
     .success{border-left:3px solid var(--brine);padding-left:1.2rem}.success h2{font-size:1.8rem}.success p{color:var(--muted)}
@@ -120,7 +122,7 @@
       <section class="form-card" aria-labelledby="form-heading">
         <div id="request-content">
           <h2 id="form-heading">Get the workbook</h2>
-          <p class="form-note" id="form-description">Enter your email to receive the workbook.</p>
+          <p class="form-note" id="form-description">Enter your email to download the workbook.</p>
           <form id="workbook-form" action="https://formspree.io/f/xbgydkzl" method="POST" aria-describedby="form-description">
             <input type="hidden" name="_subject" value="Workbook request: Before You Redesign Your Team">
             <input type="hidden" name="resource" value="Venn-Before-You-Redesign-Your-Team-v3.pdf">
@@ -140,18 +142,20 @@
             <label class="consent" for="newsletter">
               <input id="newsletter" name="newsletter_opt_in" type="checkbox" value="yes">
               <span>I'd also like occasional people strategy insights from Venn.
-                <small>Optional. You can request the workbook without subscribing.</small>
+                <small>Optional. You can download the workbook without subscribing.</small>
               </span>
             </label>
             <button class="submit" id="submit-button" type="submit">Get the workbook</button>
             <p class="privacy">We'll use your details to fulfill your workbook request. <a href="https://vennpeopleco.com/privacy.html">Privacy Policy</a></p>
             <p class="status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
-            <noscript><p>Your request will be submitted securely through Formspree.</p></noscript>
+            <noscript><p>JavaScript is needed to show your download after submitting. You can also <a href="mailto:kasey@vennpeopleco.com">email Kasey for a copy</a>.</p></noscript>
           </form>
         </div>
         <div class="success" id="success" tabindex="-1" hidden>
-          <h2>Thank you for your request.</h2>
-          <p>We'll email you a copy of <em>Before You Redesign Your Team</em>.</p>
+          <h2>Your workbook is ready.</h2>
+          <p>Thanks for connecting with Venn. Download <em>Before You Redesign Your Team</em> and start with one business priority.</p>
+          <a class="submit download-button" href="/resources/downloads/Venn-Before-You-Redesign-Your-Team-v3.pdf" download="Venn-Before-You-Redesign-Your-Team.pdf">Download the workbook</a>
+          <p class="download-note">If the PDF opens in your browser, use its download or save button to keep a copy.</p>
           <p>Have a question in the meantime? <a href="mailto:kasey@vennpeopleco.com">Get in touch with Kasey</a>.</p>
         </div>
       </section>
