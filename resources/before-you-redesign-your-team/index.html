@@ -27,6 +27,10 @@
     .nav{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
     .brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--dark);font:600 1.15rem var(--serif)}
     .brand svg{flex:none}.back{font-size:.9rem;color:var(--deep)}
+    .nav-actions{display:flex;align-items:center;gap:1.25rem}
+    .nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:.65rem 1rem;border:1px solid var(--dark);border-radius:3px;background:white;color:var(--dark);font-size:.77rem;font-weight:700;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;white-space:nowrap;transition:background .18s ease,color .18s ease}
+    .nav-cta:hover{background:var(--dark);color:white}
+    @media(max-width:480px){.nav{flex-wrap:wrap;padding:.85rem 0}.nav-actions{gap:.8rem;margin-left:auto}.nav-cta{padding:.55rem .7rem;font-size:.7rem}}
     main{padding:clamp(3rem,7vw,6rem) 0}
     .intro{max-width:860px;margin-bottom:3rem}
     .eyebrow{font-size:.875rem;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:var(--brine);margin:0 0 1rem}
@@ -78,7 +82,10 @@
         <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="2" y="4" width="26" height="26" stroke="#3D6B65" stroke-width="1.8" rx="2.5"/><rect x="18" y="16" width="26" height="26" stroke="#0D1E1C" stroke-width="1.8" rx="2.5"/><rect x="18" y="16" width="10" height="14" fill="#3D6B65" opacity=".4" rx="1.5"/></svg>
         <span>Venn People Co.</span>
       </a>
-      <a class="back" href="https://vennpeopleco.com/">Explore Venn</a>
+      <div class="nav-actions">
+        <a class="back" href="https://vennpeopleco.com/">Explore Venn</a>
+        <a class="nav-cta" href="https://calendar.app.google/arFPjAt5cDJa3GW87" target="_blank" rel="noopener">Book a Call</a>
+      </div>
     </div>
   </header>
   <main id="main" class="wrap">
